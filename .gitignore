@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# Environment Variables
+.env
+
+# Python Cache
+*.pyo
+*.pyd
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Logs
+logs/
+*.log
+
+# Temporary
+temp/
+tmp/
+
+# Model Cache
+.cache/
+
+# Large Dataset
+data/
+datasets/
+
+# Ignore trained models if very large
+*.h5
+*.pt
+*.pth
+
+# Keep joblib and pkl if repository size permits
+# *.pkl
+# *.joblib
+
+# CSV Outputs
+*.csv
+
+# Notebook Output
+*.nbconvert.ipynb

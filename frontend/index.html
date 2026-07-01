@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Risk Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-copy">
+      <p class="eyebrow">AI Health Risk</p>
+      <h1>Prediction Dashboard</h1>
+      <p>Review lifestyle, vitals, and lab markers in one focused workspace.</p>
+    </div>
+    <div class="hero-stats" aria-label="Project summary">
+      <div>
+        <span id="datasetRows">97,297</span>
+        <small>Records</small>
+      </div>
+      <div>
+        <span id="modelRows">50,000</span>
+        <small>Training rows</small>
+      </div>
+      <div>
+        <span id="accuracyValue">91.83%</span>
+        <small>Accuracy</small>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="workspace" aria-label="Prediction workspace">
+      <form id="predictionForm" class="panel form-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Patient Input</p>
+          <h2>Profile</h2>
+        </div>
+
+        <div class="preset-row" aria-label="Example profiles">
+          <button class="secondary-button" type="button" data-preset="healthy">Healthy sample</button>
+          <button class="secondary-button" type="button" data-preset="risk">Risk sample</button>
+          <button class="secondary-button" type="reset">Reset</button>
+        </div>
+
+        <fieldset>
+          <legend>Profile</legend>
+          <div class="form-grid">
+            <label>Age
+              <input name="Age" type="number" min="1" max="120" value="45" required />
+            </label>
+            <label>Gender
+              <select name="gender">
+                <option>Female</option>
+                <option selected>Male</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label>Ethnicity
+              <select name="ethnicity">
+                <option selected>Asian</option>
+                <option>Black</option>
+                <option>Hispanic</option>
+                <option>Other</option>
+                <option>White</option>
+              </select>
+            </label>
+            <label>Education
+              <select name="education_level">
+                <option>Graduate</option>
+                <option selected>Highschool</option>
+                <option>No formal</option>
+                <option>Postgraduate</option>
+              </select>
+            </label>
+            <label>Income
+              <select name="income_level">
+                <option>High</option>
+                <option>Low</option>
+                <option>Lower-Middle</option>
+                <option selected>Middle</option>
+                <option>Upper-Middle</option>
+              </select>
+            </label>
+            <label>Employment
+              <select name="employment_status">
+                <option selected>Employed</option>
+                <option>Retired</option>
+                <option>Student</option>
+                <option>Unemployed</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Lifestyle</legend>
+          <div class="form-grid">
+            <label>Smoking
+              <select name="smoking_status">
+                <option>Current</option>
+                <option>Former</option>
+                <option selected>Never</option>
+              </select>
+            </label>
+            <label>Alcohol / week
+              <input name="alcohol_consumption_per_week" type="number" min="0" max="60" value="1" required />
+            </label>
+            <label>Activity / week
+              <input name="physical_activity_minutes_per_week" type="number" min="0" max="1000" value="160" required />
+            </label>
+            <label>Diet score
+              <input name="diet_score" type="number" min="0" max="10" step="0.1" value="6.8" required />
+            </label>
+            <label>Sleep / day
+              <input name="sleep_hours_per_day" type="number" min="0" max="16" step="0.1" value="7.2" required />
+            </label>
+            <label>Screen / day
+              <input name="screen_time_hours_per_day" type="number" min="0" max="24" step="0.1" value="6" required />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>History</legend>
+          <div class="form-grid compact">
+            <label>Family diabetes
+              <select name="family_history_diabetes">
+                <option value="0" selected>No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+            <label>Hypertension
+              <select name="hypertension_history">
+                <option value="0" selected>No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+            <label>Cardiovascular
+              <select name="cardiovascular_history">
+                <option value="0" selected>No</option>
+                <option value="1">Yes</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Vitals / Labs</legend>
+          <div class="form-grid">
+            <label>BMI
+              <input name="bmi" type="number" min="10" max="70" step="0.1" value="26.5" required />
+            </label>
+            <label>Waist-to-hip ratio
+              <input name="waist_to_hip_ratio" type="number" min="0.4" max="1.5" step="0.01" value="0.86" required />
+            </label>
+            <label>Systolic BP
+              <input name="systolic_bp" type="number" min="70" max="240" value="122" required />
+            </label>
+            <label>Diastolic BP
+              <input name="diastolic_bp" type="number" min="40" max="160" value="78" required />
+            </label>
+            <label>Heart rate
+              <input name="heart_rate" type="number" min="35" max="180" value="72" required />
+            </label>
+            <label>Total cholesterol
+              <input name="cholesterol_total" type="number" min="80" max="400" value="190" required />
+            </label>
+            <label>HDL cholesterol
+              <input name="hdl_cholesterol" type="number" min="10" max="120" value="50" required />
+            </label>
+            <label>LDL cholesterol
+              <input name="ldl_cholesterol" type="number" min="20" max="300" value="110" required />
+            </label>
+            <label>Triglycerides
+              <input name="triglycerides" type="number" min="20" max="600" value="135" required />
+            </label>
+            <label>Fasting glucose
+              <input name="glucose_fasting" type="number" min="50" max="350" value="108" required />
+            </label>
+            <label>Postprandial glucose
+              <input name="glucose_postprandial" type="number" min="60" max="500" value="150" required />
+            </label>
+            <label>Insulin level
+              <input name="insulin_level" type="number" min="0" max="80" step="0.01" value="7.5" required />
+            </label>
+            <label>HbA1c
+              <input name="hba1c" type="number" min="3" max="14" step="0.01" value="5.9" required />
+            </label>
+          </div>
+        </fieldset>
+
+        <button id="predictButton" class="primary-button" type="submit">Run Prediction</button>
+      </form>
+
+      <aside class="panel result-panel" aria-live="polite">
+        <div class="section-heading">
+          <p class="eyebrow">Result</p>
+          <h2>Summary</h2>
+        </div>
+
+        <div id="resultState" class="empty-state">
+          <p>Run a prediction to view results.</p>
+        </div>
+
+        <div id="resultContent" class="result-content hidden">
+          <div class="score-ring" style="--score: 0">
+            <div>
+              <strong id="healthScore">0</strong>
+              <span>Health Score</span>
+            </div>
+          </div>
+          <div class="result-badges">
+            <span id="healthStatus" class="badge">Status</span>
+            <span id="severityPrediction" class="badge accent">Severity</span>
+          </div>
+          <div>
+            <h3>Risk factors</h3>
+            <ul id="riskFactors" class="risk-list"></ul>
+          </div>
+          <div>
+            <h3>Calculated</h3>
+            <dl class="computed-grid">
+              <div><dt>Pulse pressure</dt><dd id="pulsePressure">0</dd></div>
+              <div><dt>Cholesterol ratio</dt><dd id="cholesterolRatio">0</dd></div>
+              <div><dt>Glucose gap</dt><dd id="glucoseGap">0</dd></div>
+            </dl>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="metrics-section" aria-label="Model performance">
+      <div class="section-heading">
+        <p class="eyebrow">Performance</p>
+        <h2>Model Metrics</h2>
+      </div>
+      <div class="metric-grid">
+        <article class="metric-card">
+          <span>Regression</span>
+          <strong id="bestRegression">XGBoost</strong>
+          <small>Health score</small>
+        </article>
+        <article class="metric-card">
+          <span>R2</span>
+          <strong id="r2Score">0.997</strong>
+          <small>Tuned model</small>
+        </article>
+        <article class="metric-card">
+          <span>Classification</span>
+          <strong id="bestClassification">XGBoost</strong>
+          <small>Severity</small>
+        </article>
+        <article class="metric-card">
+          <span>Weighted F1</span>
+          <strong id="f1Score">0.919</strong>
+          <small>Severity classes</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-label="EDA figures">
+      <div class="section-heading">
+        <p class="eyebrow">Visuals</p>
+        <h2>Study Charts</h2>
+      </div>
+      <div id="figureGallery" class="figure-gallery"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+    "dataset_rows_raw": 97297,
+    "modeling_rows_used": 50000,
+    "best_regression_before_tuning": "XGBoost",
+    "best_classification_before_tuning": "XGBoost",
+    "final_regression_metrics": {
+        "MAE": 0.5906396418037415,
+        "RMSE": 0.7617576834106099,
+        "R2": 0.9970386831269363
+    },
+    "final_classification_metrics": {
+        "accuracy": 0.9183,
+        "precision_weighted": 0.9312596094680059,
+        "recall_weighted": 0.9183,
+        "f1_weighted": 0.9190927260171414
+    },
+    "saved_health_model": "outputs/models/best_health_score_model.pkl",
+    "saved_severity_model": "outputs/models/best_severity_model.pkl",
+    "saved_cluster_model": "outputs/models/patient_cluster_model.pkl",
+    "fastapi_file": "app.py"
+}

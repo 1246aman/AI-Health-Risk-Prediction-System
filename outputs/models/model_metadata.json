@@ -1,0 +1,101 @@
+{
+    "project_title": "AI-Based Health Risk and Severity Prediction System",
+    "dataset_rows_raw": 97297,
+    "modeling_rows_used": 50000,
+    "features_used": [
+        "Age",
+        "gender",
+        "ethnicity",
+        "education_level",
+        "income_level",
+        "employment_status",
+        "smoking_status",
+        "alcohol_consumption_per_week",
+        "physical_activity_minutes_per_week",
+        "diet_score",
+        "sleep_hours_per_day",
+        "screen_time_hours_per_day",
+        "family_history_diabetes",
+        "hypertension_history",
+        "cardiovascular_history",
+        "bmi",
+        "waist_to_hip_ratio",
+        "systolic_bp",
+        "diastolic_bp",
+        "heart_rate",
+        "cholesterol_total",
+        "hdl_cholesterol",
+        "ldl_cholesterol",
+        "triglycerides",
+        "glucose_fasting",
+        "glucose_postprandial",
+        "insulin_level",
+        "hba1c",
+        "pulse_pressure",
+        "cholesterol_ratio",
+        "glucose_gap"
+    ],
+    "numeric_features": [
+        "Age",
+        "alcohol_consumption_per_week",
+        "physical_activity_minutes_per_week",
+        "diet_score",
+        "sleep_hours_per_day",
+        "screen_time_hours_per_day",
+        "family_history_diabetes",
+        "hypertension_history",
+        "cardiovascular_history",
+        "bmi",
+        "waist_to_hip_ratio",
+        "systolic_bp",
+        "diastolic_bp",
+        "heart_rate",
+        "cholesterol_total",
+        "hdl_cholesterol",
+        "ldl_cholesterol",
+        "triglycerides",
+        "glucose_fasting",
+        "glucose_postprandial",
+        "insulin_level",
+        "hba1c",
+        "pulse_pressure",
+        "cholesterol_ratio",
+        "glucose_gap"
+    ],
+    "categorical_features": [
+        "gender",
+        "ethnicity",
+        "education_level",
+        "income_level",
+        "employment_status",
+        "smoking_status"
+    ],
+    "best_regression_before_tuning": "XGBoost",
+    "best_classification_before_tuning": "XGBoost",
+    "xgb_regression_best_params": {
+        "model__learning_rate": 0.1,
+        "model__max_depth": 3,
+        "model__n_estimators": 140
+    },
+    "xgb_classification_best_params": {
+        "model__learning_rate": 0.05,
+        "model__max_depth": 2,
+        "model__n_estimators": 90
+    },
+    "final_regression_metrics": {
+        "MAE": 0.5906,
+        "RMSE": 0.7618,
+        "R2": 0.997
+    },
+    "final_classification_metrics": {
+        "accuracy": 0.9183,
+        "precision_weighted": 0.9313,
+        "recall_weighted": 0.9183,
+        "f1_weighted": 0.9191
+    },
+    "severity_label_mapping": {
+        "0": "Critical",
+        "1": "Low",
+        "2": "Medium"
+    }
+}
